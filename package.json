@@ -1,0 +1,26 @@
+{
+  "name": "fullstack-part13",
+  "version": "1.0.0",
+  "description": "This repository contains my solutions and work for Full Stack Open Part 13: Using Relational Databases.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AnetByju456/Fullstack-part13.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/AnetByju456/Fullstack-part13/issues"
+  },
+  "homepage": "https://github.com/AnetByju456/Fullstack-part13#readme",
+  "dependencies": {
+    "dotenv": "^18.0.7",
+    "pg": "^8.23.1",
+    "sequelize": "^6.37.8"
+  }
+}
