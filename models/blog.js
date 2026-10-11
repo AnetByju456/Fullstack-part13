@@ -1,8 +1,9 @@
-const { DataTypes } = require("sequelize");
-const sequelize = require("../util/db");
+const { Model, DataTypes } = require("sequelize");
+const { sequelize } = require("../util/db");
 
-const Blog = sequelize.define(
-  "blog",
+class Blog extends Model {}
+
+Blog.init(
   {
     id: {
       type: DataTypes.INTEGER,
@@ -26,8 +27,11 @@ const Blog = sequelize.define(
     },
   },
   {
-    tableName: "blogs",
+    sequelize,
+    underscored: true,
     timestamps: false,
+    modelName: "blog",
+    tableName: "blogs",
   },
 );
 
