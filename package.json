@@ -4,7 +4,9 @@
   "description": "This repository contains my solutions and work for Full Stack Open Part 13: Using Relational Databases.",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js"
+    "start": "node index.js",
+    "test": "cross-env TESTING=true node --test --test-concurrency=1 tests/api_ch3.test.js",
+    "start:test": "cross-env TESTING=true node index.js"
   },
   "repository": {
     "type": "git",
@@ -19,11 +21,15 @@
   },
   "homepage": "https://github.com/AnetByju456/Fullstack-part13#readme",
   "dependencies": {
+    "axios": "^1.20.0",
     "bcrypt": "^6.0.0",
     "dotenv": "^18.0.7",
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
     "pg": "^8.23.1",
     "sequelize": "^6.37.8"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0"
   }
 }
