@@ -3,9 +3,13 @@ const app = express();
 
 const { PORT } = require("./util/config");
 const { connectToDatabase } = require("./util/db");
+const { syncModels } = require("./models");
 const blogsRouter = require("./controllers/blogs");
+const usersRouter = require("./controllers/users");
 
 app.use(express.json());
+
+app.use("/api/users", usersRouter);
 
 app.use("/api/blogs", blogsRouter);
 
@@ -25,6 +29,7 @@ app.use((error, req, res, next) => {
 
 const start = async () => {
   await connectToDatabase();
+  await syncModels();
 
   app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
