@@ -1,15 +1,26 @@
 const router = require("express").Router();
 const { Blog, User } = require("../models");
 const { tokenExtractor, userExtractor } = require("./middleware");
+const { Op } = require("sequelize");
 
 router.get("/", async (req, res, next) => {
   try {
+    const where = {};
+
+    if (req.query.search) {
+      where.title = {
+        [Op.iLike]: `%${req.query.search}%`,
+      };
+    }
+
     const blogs = await Blog.findAll({
+      where,
       include: {
         model: User,
         attributes: { exclude: ["passwordHash"] },
       },
     });
+
     res.json(blogs);
   } catch (error) {
     next(error);
