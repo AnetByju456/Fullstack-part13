@@ -43,6 +43,16 @@ router.get("/:id", blogFinder, (req, res) => {
   res.json(req.blog);
 });
 
+router.put("/:id", blogFinder, async (req, res, next) => {
+  try {
+    req.blog.likes = req.body.likes;
+    await req.blog.save();
+    res.json(req.blog);
+  } catch (error) {
+    next(error);
+  }
+});
+
 router.delete("/:id", blogFinder, async (req, res, next) => {
   try {
     await req.blog.destroy();
