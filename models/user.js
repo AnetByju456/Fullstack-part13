@@ -17,12 +17,16 @@ User.init(
         notEmpty: true,
       },
     },
+
     username: {
       type: DataTypes.STRING,
       allowNull: false,
       unique: true,
       validate: {
         notEmpty: true,
+        isEmail: {
+          msg: "username must be a valid email address",
+        },
       },
     },
   },
