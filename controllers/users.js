@@ -1,10 +1,15 @@
 const router = require("express").Router();
-const { User } = require("../models");
+const { User, Blog } = require("../models");
 const bcrypt = require("bcrypt");
 // GET /api/users
 router.get("/", async (req, res, next) => {
   try {
-    const users = await User.findAll();
+    const users = await User.findAll({
+      attributes: { exclude: ["passwordHash"] },
+      include: {
+        model: Blog,
+      },
+    });
     res.json(users);
   } catch (error) {
     next(error);

@@ -1,10 +1,15 @@
 const router = require("express").Router();
-const { Blog } = require("../models");
+const { Blog, User } = require("../models");
 const { tokenExtractor, userExtractor } = require("./middleware");
 
 router.get("/", async (req, res, next) => {
   try {
-    const blogs = await Blog.findAll();
+    const blogs = await Blog.findAll({
+      include: {
+        model: User,
+        attributes: { exclude: ["passwordHash"] },
+      },
+    });
     res.json(blogs);
   } catch (error) {
     next(error);
