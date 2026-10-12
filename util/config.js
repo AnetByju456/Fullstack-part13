@@ -7,4 +7,5 @@ module.exports = {
   PGUSER: process.env.PGUSER,
   PGPASSWORD: process.env.PGPASSWORD,
   PORT: process.env.PORT || 3001,
+  SECRET: process.env.SECRET,
 };

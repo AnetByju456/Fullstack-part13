@@ -1,5 +1,6 @@
 const router = require("express").Router();
 const { Blog } = require("../models");
+const { tokenExtractor, userExtractor } = require("./middleware");
 
 router.get("/", async (req, res, next) => {
   try {
@@ -11,15 +12,21 @@ router.get("/", async (req, res, next) => {
 });
 
 
-router.post('/', async (req, res, next) => {
+
+router.post("/", tokenExtractor, userExtractor, async (req, res, next) => {
   try {
-    const blog = await Blog.create(req.body)
-    res.status(201).json(blog)
+    const blog = await Blog.create({
+      ...req.body,
+      userId: req.user.id,
+    });
+
+    res.status(201).json(blog);
   } catch (error) {
-    next(error)
+    next(error);
   }
-})
-;
+});
+
+
 
 const blogFinder = async (req, res, next) => {
   try {

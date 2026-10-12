@@ -17,7 +17,6 @@ User.init(
         notEmpty: true,
       },
     },
-
     username: {
       type: DataTypes.STRING,
       allowNull: false,
@@ -28,6 +27,10 @@ User.init(
           msg: "username must be a valid email address",
         },
       },
+    },
+    passwordHash: {
+      type: DataTypes.STRING,
+      allowNull: false,
     },
   },
   {

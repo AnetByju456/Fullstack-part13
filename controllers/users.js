@@ -1,6 +1,6 @@
 const router = require("express").Router();
 const { User } = require("../models");
-
+const bcrypt = require("bcrypt");
 // GET /api/users
 router.get("/", async (req, res, next) => {
   try {
@@ -12,9 +12,25 @@ router.get("/", async (req, res, next) => {
 });
 
 // POST /api/users
+
 router.post("/", async (req, res, next) => {
   try {
-    const user = await User.create(req.body);
+    const { name, username, password } = req.body;
+
+    if (!password || password.length < 8) {
+      return res.status(400).json({
+        error: "Password must be at least 8 characters long",
+      });
+    }
+
+    const passwordHash = await bcrypt.hash(password, 10);
+
+    const user = await User.create({
+      name,
+      username,
+      passwordHash,
+    });
+
     res.status(201).json(user);
   } catch (error) {
     next(error);
