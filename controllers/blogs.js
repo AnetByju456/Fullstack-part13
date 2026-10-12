@@ -11,8 +11,6 @@ router.get("/", async (req, res, next) => {
   }
 });
 
-
-
 router.post("/", tokenExtractor, userExtractor, async (req, res, next) => {
   try {
     const blog = await Blog.create({
@@ -25,8 +23,6 @@ router.post("/", tokenExtractor, userExtractor, async (req, res, next) => {
     next(error);
   }
 });
-
-
 
 const blogFinder = async (req, res, next) => {
   try {
@@ -46,24 +42,35 @@ router.get("/:id", blogFinder, (req, res) => {
   res.json(req.blog);
 });
 
-
-router.put('/:id', blogFinder, async (req, res, next) => {
+router.put("/:id", blogFinder, async (req, res, next) => {
   try {
-    req.blog.likes = req.body.likes
-    await req.blog.save()
-    res.json(req.blog)
-  } catch (error) {
-    next(error)
-  }
-});
-
-router.delete("/:id", blogFinder, async (req, res, next) => {
-  try {
-    await req.blog.destroy();
-    res.status(204).end();
+    req.blog.likes = req.body.likes;
+    await req.blog.save();
+    res.json(req.blog);
   } catch (error) {
     next(error);
   }
 });
+
+router.delete(
+  "/:id",
+  tokenExtractor,
+  userExtractor,
+  blogFinder,
+  async (req, res, next) => {
+    try {
+      if (req.blog.userId !== req.user.id) {
+        return res.status(403).json({
+          error: "only the owner can delete this blog",
+        });
+      }
+
+      await req.blog.destroy();
+      res.status(204).end();
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
 module.exports = router;
