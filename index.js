@@ -3,13 +3,28 @@ const app = express();
 
 const { PORT } = require("./util/config");
 const { connectToDatabase } = require("./util/db");
-const { syncModels } = require("./models");
+const { syncModels, Blog, User } = require("./models");
 const blogsRouter = require("./controllers/blogs");
 const usersRouter = require("./controllers/users");
 const loginRouter = require("./controllers/login");
 const authorsRouter = require("./controllers/authors");
 
 app.use(express.json());
+
+app.get("/", (req, res) => {
+  res.status(200).send("OK");
+});
+
+app.post("/api/reset", async (req, res, next) => {
+  try {
+    await Blog.destroy({ where: {} });
+    await User.destroy({ where: {} });
+
+    res.status(204).end();
+  } catch (error) {
+    next(error);
+  }
+});
 
 app.use("/api/users", usersRouter);
 

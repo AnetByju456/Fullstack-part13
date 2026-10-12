@@ -1,17 +1,30 @@
 const { Sequelize } = require("sequelize");
-const { PGHOST, PGPORT, PGDATABASE, PGUSER, PGPASSWORD } = require("./config");
+const {
+  PGHOST,
+  PGPORT,
+  PGDATABASE,
+  PGUSER,
+  PGPASSWORD,
+  TEST_DATABASE_URL,
+  TESTING,
+} = require("./config");
 
-const sequelize = new Sequelize(PGDATABASE, PGUSER, PGPASSWORD, {
-  host: PGHOST,
-  port: Number(PGPORT),
-  dialect: "postgres",
-  dialectOptions: {
-    ssl: {
-      require: true,
-      rejectUnauthorized: false,
-    },
-  },
-});
+const sequelize = TESTING
+  ? new Sequelize(TEST_DATABASE_URL, {
+      dialect: "postgres",
+      logging: false,
+    })
+  : new Sequelize(PGDATABASE, PGUSER, PGPASSWORD, {
+      host: PGHOST,
+      port: Number(PGPORT),
+      dialect: "postgres",
+      dialectOptions: {
+        ssl: {
+          require: true,
+          rejectUnauthorized: false,
+        },
+      },
+    });
 
 const connectToDatabase = async () => {
   try {
