@@ -11,7 +11,16 @@ app.use("/api/blogs", blogsRouter);
 
 app.use((error, req, res, next) => {
   console.error(error);
-  res.status(500).json({ error: "Internal server error" });
+
+  if (error.name === "SequelizeValidationError") {
+    return res.status(400).json({ error: error.message });
+  }
+
+  if (error.name === "SequelizeDatabaseError") {
+    return res.status(400).json({ error: error.message });
+  }
+
+  return res.status(500).json({ error: "Internal server error" });
 });
 
 const start = async () => {

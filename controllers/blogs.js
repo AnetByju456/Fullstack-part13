@@ -10,20 +10,16 @@ router.get("/", async (req, res, next) => {
   }
 });
 
-router.post("/", async (req, res, next) => {
+
+router.post('/', async (req, res, next) => {
   try {
-    const blog = await Blog.create(req.body);
-    res.status(201).json(blog);
+    const blog = await Blog.create(req.body)
+    res.status(201).json(blog)
   } catch (error) {
-    if (
-      error.name === "SequelizeValidationError" ||
-      error.name === "SequelizeDatabaseError"
-    ) {
-      return res.status(400).json({ error: error.message });
-    }
-    next(error);
+    next(error)
   }
-});
+})
+;
 
 const blogFinder = async (req, res, next) => {
   try {
@@ -43,13 +39,14 @@ router.get("/:id", blogFinder, (req, res) => {
   res.json(req.blog);
 });
 
-router.put("/:id", blogFinder, async (req, res, next) => {
+
+router.put('/:id', blogFinder, async (req, res, next) => {
   try {
-    req.blog.likes = req.body.likes;
-    await req.blog.save();
-    res.json(req.blog);
+    req.blog.likes = req.body.likes
+    await req.blog.save()
+    res.json(req.blog)
   } catch (error) {
-    next(error);
+    next(error)
   }
 });
 
