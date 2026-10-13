@@ -43,15 +43,38 @@ router.post("/", async (req, res, next) => {
 });
 
 // GET /api/users/:id
+
 router.get("/:id", async (req, res, next) => {
   try {
-    const user = await User.findByPk(req.params.id);
+    const user = await User.findByPk(req.params.id, {
+      attributes: {
+        exclude: ["passwordHash"],
+      },
+      include: [
+        {
+          model: Blog,
+          as: "readingListBlogs",
+          attributes: ["id", "url", "title", "author", "likes", "year"],
+          through: {
+            attributes: [],
+          },
+        },
+      ],
+    });
 
     if (!user) {
       return res.status(404).end();
     }
 
-    res.json(user);
+    const userData = user.toJSON();
+    const readings = userData.readingListBlogs || [];
+
+    delete userData.readingListBlogs;
+
+    res.json({
+      ...userData,
+      readings,
+    });
   } catch (error) {
     next(error);
   }
