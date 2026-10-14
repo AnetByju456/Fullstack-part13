@@ -3,7 +3,7 @@ const app = express();
 
 const { PORT } = require("./util/config");
 const { connectToDatabase } = require("./util/db");
-const { Blog, User } = require("./models");
+const { Blog, User, ReadingList, Session } = require("./models");
 const blogsRouter = require("./controllers/blogs");
 const usersRouter = require("./controllers/users");
 const loginRouter = require("./controllers/login");
@@ -19,6 +19,8 @@ app.get("/", (req, res) => {
 
 app.post("/api/reset", async (req, res, next) => {
   try {
+    await Session.destroy({ where: {} });
+    await ReadingList.destroy({ where: {} });
     await Blog.destroy({ where: {} });
     await User.destroy({ where: {} });
 

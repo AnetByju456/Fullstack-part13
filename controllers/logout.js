@@ -8,9 +8,17 @@ router.delete("/", tokenExtractor, async (req, res, next) => {
       return res.status(401).json({ error: "token missing" });
     }
 
-    await Session.destroy({
+    const session = await Session.findOne({
       where: { token: req.token },
     });
+
+    if (!session) {
+      return res.status(401).json({
+        error: "invalid or expired session",
+      });
+    }
+
+    await session.destroy();
 
     res.status(204).end();
   } catch (error) {
