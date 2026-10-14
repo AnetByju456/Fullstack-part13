@@ -56,7 +56,7 @@ router.get("/:id", async (req, res, next) => {
           as: "readingListBlogs",
           attributes: ["id", "url", "title", "author", "likes", "year"],
           through: {
-            attributes: [],
+            attributes: ["id", "read"],
           },
         },
       ],
@@ -67,7 +67,19 @@ router.get("/:id", async (req, res, next) => {
     }
 
     const userData = user.toJSON();
-    const readings = userData.readingListBlogs || [];
+    const readings = userData.readingListBlogs.map((blog) => {
+      const readingList = blog.readingList;
+
+      delete blog.readingList;
+
+      return {
+        ...blog,
+        reading_list: {
+          read: readingList.read,
+          id: readingList.id,
+        },
+      };
+    });
 
     delete userData.readingListBlogs;
 
