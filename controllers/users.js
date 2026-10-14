@@ -47,9 +47,7 @@ router.post("/", async (req, res, next) => {
 router.get("/:id", async (req, res, next) => {
   try {
     const user = await User.findByPk(req.params.id, {
-      attributes: {
-        exclude: ["passwordHash"],
-      },
+      attributes: { exclude: ["passwordHash"] },
       include: [
         {
           model: Blog,
@@ -67,9 +65,9 @@ router.get("/:id", async (req, res, next) => {
     }
 
     const userData = user.toJSON();
-    const readings = userData.readingListBlogs.map((blog) => {
-      const readingList = blog.readingList;
 
+    let readings = userData.readingListBlogs.map((blog) => {
+      const readingList = blog.readingList;
       delete blog.readingList;
 
       return {
@@ -80,6 +78,12 @@ router.get("/:id", async (req, res, next) => {
         },
       };
     });
+
+    if (req.query.read === "true") {
+      readings = readings.filter((blog) => blog.reading_list.read === true);
+    } else if (req.query.read === "false") {
+      readings = readings.filter((blog) => blog.reading_list.read === false);
+    }
 
     delete userData.readingListBlogs;
 
