@@ -1,6 +1,6 @@
 const router = require("express").Router();
 const { User, Blog, ReadingList } = require("../models");
-
+const { tokenExtractor, userExtractor } = require("./middleware");
 router.post("/", async (req, res, next) => {
   try {
     const { userId, blogId } = req.body;
@@ -38,6 +38,31 @@ router.post("/", async (req, res, next) => {
     });
 
     res.status(201).json(reading);
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.put("/:id", tokenExtractor, userExtractor, async (req, res, next) => {
+  try {
+    const reading = await ReadingList.findByPk(req.params.id);
+
+    if (!reading) {
+      return res.status(404).json({
+        error: "Reading list entry not found",
+      });
+    }
+
+    if (reading.userId !== req.user.id) {
+      return res.status(403).json({
+        error: "You can only update your own reading list",
+      });
+    }
+
+    reading.read = true;
+    await reading.save();
+
+    res.json(reading);
   } catch (error) {
     next(error);
   }
